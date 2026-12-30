@@ -11,7 +11,7 @@
       "max_leaf_nodes": 15,
       "min_samples_leaf": 80
     },
-    "validation_mae": 0.6422
+    "validation_mae": 0.6408
   },
   "persistence_validation_mae": 0.611,
   "selected": "boosting"

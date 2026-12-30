@@ -16,7 +16,8 @@ def build(raw, path=DB_FILE):
     if path != ":memory:":
         path.parent.mkdir(parents=True, exist_ok=True)
         path.unlink(missing_ok=True)
-    con = duckdb.connect(str(path), config={"threads": 2})
+    # One thread: parallel sums add in a different order each run and change the last digits.
+    con = duckdb.connect(str(path), config={"threads": 1})
     con.register("stg_samples", raw)
     con.register("stg_lab", lab_hourly(raw))
     con.execute((SQL / "schema.sql").read_text(encoding="utf-8"))

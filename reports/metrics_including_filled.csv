@@ -1,5 +1,5 @@
 algorithm,feature_set,n_hours,mae,rmse,r2,mae_reduction_pct
-boosting,full,2424,0.545,0.737,0.503,-15.889
+boosting,full,2424,0.544,0.736,0.504,-15.708
 mean,none,2424,0.846,1.062,-0.033,-80.003
 persistence,none,2424,0.47,0.769,0.458,0.0
 ridge,full,2424,0.522,0.737,0.503,-11.174

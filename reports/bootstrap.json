@@ -2,12 +2,12 @@
   "selected_before_test": "boosting",
   "gain_over_persistence": {
     "boosting, full": {
-      "mae_gain": -0.008,
-      "mae_ci95_low": -0.026,
-      "mae_ci95_high": 0.009,
-      "rmse_gain": 0.081,
-      "rmse_ci95_low": 0.058,
-      "rmse_ci95_high": 0.102
+      "mae_gain": -0.007,
+      "mae_ci95_low": -0.025,
+      "mae_ci95_high": 0.01,
+      "rmse_gain": 0.082,
+      "rmse_ci95_low": 0.059,
+      "rmse_ci95_high": 0.103
     },
     "boosting, history": {
       "mae_gain": -0.001,

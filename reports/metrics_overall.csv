@@ -1,8 +1,8 @@
 algorithm,feature_set,n_hours,mae,rmse,r2,mae_reduction_pct
-boosting,full,2071,0.52,0.725,0.417,-1.618
-boosting,full+iron,2071,0.441,0.579,0.628,13.9
+boosting,full,2071,0.519,0.724,0.418,-1.39
+boosting,full+iron,2071,0.447,0.583,0.622,12.702
 boosting,history,2071,0.513,0.719,0.426,-0.174
-boosting,process,2071,0.758,0.977,-0.06,-48.079
+boosting,process,2071,0.759,0.979,-0.063,-48.282
 mean,none,2071,0.801,0.983,-0.071,-56.399
 persistence,none,2071,0.512,0.806,0.279,0.0
 ridge,full,2071,0.519,0.732,0.405,-1.267

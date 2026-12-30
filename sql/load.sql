@@ -27,8 +27,9 @@ SELECT row_number() OVER (ORDER BY assay), assay,
        CASE WHEN assay LIKE '%_feed' THEN 'feed' ELSE 'concentrate' END
 FROM (SELECT DISTINCT assay FROM stg_lab);
 
+-- Rounded far below sensor resolution: differences of 1e-12 are enough to change tree splits.
 INSERT INTO fact_process_hourly
-SELECT t.time_key, g.tag_key, avg(reading), stddev_pop(reading), min(reading), max(reading), count(*)
+SELECT t.time_key, g.tag_key, round(avg(reading), 6), round(stddev_pop(reading), 6), min(reading), max(reading), count(*)
 FROM samples_long s
 JOIN dim_time t ON t.hour_start = s.hour
 JOIN dim_tag g USING (tag)

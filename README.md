@@ -6,7 +6,7 @@ available, and tests whether that estimate is better than repeating the last lab
 **Result: at a one-hour lab delay it is not better on MAE.**
 
 <!-- headline:start -->
-With the lab result available one hour later, the soft sensor chosen before the test period (boosting, process + lab history) has MAE 0.520, against 0.512 for persistence. MAE gain: -0.008 (95% interval -0.026 to +0.009). RMSE gain: +0.081 (95% interval +0.058 to +0.102). The same model without any process data has an RMSE gain of +0.087 (95% interval +0.065 to +0.108).
+With the lab result available one hour later, the soft sensor chosen before the test period (boosting, process + lab history) has MAE 0.519, against 0.512 for persistence. MAE gain: -0.007 (95% interval -0.025 to +0.010). RMSE gain: +0.082 (95% interval +0.059 to +0.103). The same model without any process data has an RMSE gain of +0.087 (95% interval +0.065 to +0.108).
 <!-- headline:end -->
 
 The RMSE gain comes from smoothing the last results, not from the process data: the model that sees only
@@ -53,13 +53,13 @@ Interpolated and repeated values are not used as targets, in training or in scor
 | Training mean | 0.801 | 0.983 | -0.071 | -56.4% |
 | Persistence (last lab result) | 0.512 | 0.806 | 0.279 | +0.0% |
 | Ridge, process data only | 0.734 | 0.954 | -0.011 | -43.4% |
-| Boosting, process data only | 0.758 | 0.977 | -0.060 | -48.1% |
+| Boosting, process data only | 0.759 | 0.979 | -0.063 | -48.3% |
 | Ridge, lab history only | 0.521 | 0.724 | 0.419 | -1.8% |
 | Boosting, lab history only | 0.513 | 0.719 | 0.426 | -0.2% |
 | Ridge, process + lab history | 0.519 | 0.732 | 0.405 | -1.3% |
-| Boosting, process + lab history | 0.520 | 0.725 | 0.417 | -1.6% |
+| Boosting, process + lab history | 0.519 | 0.724 | 0.418 | -1.4% |
 
-2,071 measured hours. Before June, persistence had validation MAE 0.611, boosting 0.642 and ridge 0.689.
+2,071 measured hours. Before June, persistence had validation MAE 0.611, boosting 0.641 and ridge 0.689.
 <!-- results:end -->
 
 By month, persistence against the selected model:
@@ -67,10 +67,10 @@ By month, persistence against the selected model:
 <!-- by_month:start -->
 | Month | Hours | MAE pers. | MAE sensor | RMSE pers. | RMSE sensor | R2 pers. | R2 sensor |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 2017-06 | 659 | 0.471 | 0.482 | 0.740 | 0.677 | 0.191 | 0.322 |
-| 2017-07 | 653 | 0.540 | 0.548 | 0.881 | 0.764 | 0.078 | 0.306 |
-| 2017-08 | 577 | 0.506 | 0.522 | 0.772 | 0.712 | 0.470 | 0.550 |
-| 2017-09 | 182 | 0.578 | 0.554 | 0.859 | 0.790 | 0.272 | 0.384 |
+| 2017-06 | 659 | 0.471 | 0.481 | 0.740 | 0.676 | 0.191 | 0.324 |
+| 2017-07 | 653 | 0.540 | 0.544 | 0.881 | 0.764 | 0.078 | 0.306 |
+| 2017-08 | 577 | 0.506 | 0.521 | 0.772 | 0.709 | 0.470 | 0.553 |
+| 2017-09 | 182 | 0.578 | 0.561 | 0.859 | 0.790 | 0.272 | 0.384 |
 <!-- by_month:end -->
 
 The slower the laboratory, the more a model helps, but R2 falls close to zero as well:
@@ -78,10 +78,10 @@ The slower the laboratory, the more a model helps, but R2 falls close to zero as
 <!-- by_delay:start -->
 | Lab delay | Persistence MAE | Ridge MAE | Boosting MAE | Ridge R2 | Boosting R2 |
 |---|---:|---:|---:|---:|---:|
-| 1 h | 0.512 | 0.519 (-1.3%) | 0.520 (-1.6%) | 0.405 | 0.417 |
-| 2 h | 0.634 | 0.610 (+3.8%) | 0.628 (+1.0%) | 0.230 | 0.237 |
-| 4 h | 0.782 | 0.682 (+12.8%) | 0.713 (+8.8%) | 0.077 | 0.044 |
-| 8 h | 0.928 | 0.723 (+22.1%) | 0.761 (+18.0%) | 0.011 | -0.052 |
+| 1 h | 0.512 | 0.519 (-1.3%) | 0.519 (-1.4%) | 0.405 | 0.418 |
+| 2 h | 0.634 | 0.610 (+3.8%) | 0.634 (+0.0%) | 0.230 | 0.229 |
+| 4 h | 0.782 | 0.682 (+12.8%) | 0.713 (+8.9%) | 0.077 | 0.046 |
+| 8 h | 0.928 | 0.723 (+22.1%) | 0.756 (+18.5%) | 0.011 | -0.051 |
 <!-- by_delay:end -->
 
 The sensor follows the laboratory with a delay and misses the peaks, which is what a model leaning on past results
@@ -93,13 +93,13 @@ looks like:
 
 **Iron in the concentrate.** It comes from the same sample and analysis as silica, so it is never available earlier.
 <!-- leak:start -->
-Adding iron in the concentrate for the same hour moves the boosting model from R2 0.417 to 0.628 and MAE from 0.520 to 0.441.
+Adding iron in the concentrate for the same hour moves the boosting model from R2 0.418 to 0.622 and MAE from 0.519 to 0.447.
 <!-- leak:end -->
 
 **Filled lab values.** A repeated value is predicted perfectly by persistence, and an interpolated one contains the
 next result.
 <!-- filled:start -->
-Scored on all 2,424 hours, filled values included, persistence has MAE 0.470 and the boosting model 0.545.
+Scored on all 2,424 hours, filled values included, persistence has MAE 0.470 and the boosting model 0.544.
 <!-- filled:end -->
 
 ## Limitations
@@ -108,6 +108,8 @@ Scored on all 2,424 hours, filled values included, persistence has MAE 0.470 and
 - The hour stamp of a lab result may refer to the start, the end or a composite of the hour; the source does not say.
 - The rule for repeated values (three or more equal results in a row) is a judgement and can discard a few real ones.
 - Hyperparameters were tuned once on the full feature set at a one-hour delay and reused for the other variants.
+- Boosting scores move by a few thousandths when inputs change in the last floating-point digits, so differences of that
+  size mean nothing.
 - This is an offline study, not a sensor validated for control.
 
 ## Reproduce
