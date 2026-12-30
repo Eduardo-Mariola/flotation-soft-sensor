@@ -1,0 +1,37 @@
+{
+  "selected_before_test": "boosting",
+  "gain_over_persistence": {
+    "boosting, full": {
+      "mae_gain": -0.008,
+      "mae_ci95_low": -0.026,
+      "mae_ci95_high": 0.009,
+      "rmse_gain": 0.081,
+      "rmse_ci95_low": 0.058,
+      "rmse_ci95_high": 0.102
+    },
+    "boosting, history": {
+      "mae_gain": -0.001,
+      "mae_ci95_low": -0.018,
+      "mae_ci95_high": 0.016,
+      "rmse_gain": 0.087,
+      "rmse_ci95_low": 0.065,
+      "rmse_ci95_high": 0.108
+    },
+    "ridge, full": {
+      "mae_gain": -0.006,
+      "mae_ci95_low": -0.026,
+      "mae_ci95_high": 0.011,
+      "rmse_gain": 0.073,
+      "rmse_ci95_low": 0.05,
+      "rmse_ci95_high": 0.096
+    },
+    "ridge, history": {
+      "mae_gain": -0.009,
+      "mae_ci95_low": -0.028,
+      "mae_ci95_high": 0.008,
+      "rmse_gain": 0.082,
+      "rmse_ci95_low": 0.062,
+      "rmse_ci95_high": 0.102
+    }
+  }
+}
