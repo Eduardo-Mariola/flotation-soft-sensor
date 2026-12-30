@@ -1,0 +1,48 @@
+{
+  "rows": 737453,
+  "missing_cells": 0,
+  "first_hour": "2017-03-10 01:00:00",
+  "last_hour": "2017-09-09 23:00:00",
+  "hours_present": 4097,
+  "hours_in_span": 4415,
+  "incomplete_hours": {
+    "2017-03-10 01:00:00": 174,
+    "2017-04-10 00:00:00": 179
+  },
+  "gaps": [
+    {
+      "last_before": "2017-03-16 05:00:00",
+      "first_after": "2017-03-29 12:00:00",
+      "missing_hours": 318
+    }
+  ],
+  "silica_measured_hours": 3412,
+  "silica_interpolated_hours": 310,
+  "silica_repeated_hours": 375,
+  "silica_longest_repeat_h": 73,
+  "single_interpolated_hours": 36,
+  "single_interpolated_hours_matching_both_neighbours": 36,
+  "silica_feed_changes": 306,
+  "silica_feed_longest_block_h": 792,
+  "process_tag_hours_flat_pct": {
+    "starch_flow": 0.1,
+    "amina_flow": 0.1,
+    "pulp_flow": 0.1,
+    "pulp_ph": 0.4,
+    "pulp_density": 0.2,
+    "air_flow_01": 0.3,
+    "air_flow_02": 0.3,
+    "air_flow_03": 0.3,
+    "air_flow_04": 11.3,
+    "air_flow_05": 11.3,
+    "air_flow_06": 0.3,
+    "air_flow_07": 0.3,
+    "level_01": 0.2,
+    "level_02": 0.1,
+    "level_03": 0.1,
+    "level_04": 0.1,
+    "level_05": 0.1,
+    "level_06": 0.1,
+    "level_07": 0.1
+  }
+}
