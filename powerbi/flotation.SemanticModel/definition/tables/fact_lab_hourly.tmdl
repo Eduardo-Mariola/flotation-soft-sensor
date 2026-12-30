@@ -1,0 +1,41 @@
+table fact_lab_hourly
+	lineageTag: edbd9797-1410-5e8a-89a7-23c1025ccb27
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42821214-f0b1-5682-a70d-dc27c002c297
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column assay_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f2f4f5c0-efe5-541b-9318-874d03407f86
+		summarizeBy: none
+		sourceColumn: assay_key
+
+	column value_pct
+		dataType: double
+		lineageTag: 9527c3c4-d053-5853-963e-e8d4855cdaeb
+		summarizeBy: none
+		sourceColumn: value_pct
+
+	column status
+		dataType: string
+		lineageTag: 0ffddcc8-ea11-5d84-ac4b-f3f294321849
+		summarizeBy: none
+		sourceColumn: status
+
+	partition fact_lab_hourly = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "fact_lab_hourly.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

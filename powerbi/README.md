@@ -1,12 +1,29 @@
-# Power BI guide
+# Power BI report
 
-`python -m flotation.export_powerbi` writes seven Parquet files to `powerbi/tables/`. Parquet keeps the
-column types, so the decimal separator of the Windows locale does not matter. No `.pbix` file is included:
-the report still has to be assembled, and the measures below have not been run in Power BI Desktop.
+`flotation.pbip` is a Power BI project: the semantic model is stored as TMDL and the report as JSON, so both can be
+read and compared in git.
+
+## Open it
+
+1. Create the tables: `python -m flotation.export_powerbi`. Seven Parquet files go to `powerbi/tables/`. Parquet keeps
+   the column types, so the decimal separator of the Windows locale does not matter.
+2. Open `powerbi/flotation.pbip` in Power BI Desktop.
+3. If the repository is not in `D:\Projetos\flotation-soft-sensor`, go to Transform data > Edit parameters and set
+   `TablesFolder` to your `powerbi\tables\` folder, with the final backslash.
+4. Refresh.
+
+## Pages
+
+- **Model performance.** Error of the chosen model beside persistence, MAE by model, MAE reduction by month, and
+  measured against predicted silica. The model slicer does not filter the bar chart or the matrix, which always
+  compare every model. A lab delay other than 1 h only has the models trained on the full feature set.
+- **Data quality.** Laboratory hours that were measured, repeated or interpolated, and the daily mean of a process tag.
+
+![Data quality page](page_quality.png)
 
 ## Model
 
-Get data > Parquet, once per file. Then create these single-direction, one-to-many relationships:
+Star schema, one-to-many, single direction:
 
 | From (one) | To (many) | Key |
 |---|---|---|
@@ -15,68 +32,14 @@ Get data > Parquet, once per file. Then create these single-direction, one-to-ma
 | `dim_assay` | `fact_lab_hourly` | `assay_key` |
 | `dim_tag` | `fact_process_hourly` | `tag_key` |
 
-Mark `dim_time` as a date table only if you add a daily calendar; its grain is one hour. In `dim_model`, add
-a label column:
+The measures are in [`fact_prediction.tmdl`](flotation.SemanticModel/definition/tables/fact_prediction.tmdl). `MAE`,
+`RMSE` and `R2` use measured laboratory values only, as in `reports/`. `Persistence MAE` keeps the selected delay and
+ignores the selected model.
 
-```dax
-Model = dim_model[algorithm] & " (" & dim_model[feature_set] & ")"
+## Check the measures
+
+With the report open and refreshed, this compares every DAX result with the CSV files in `reports/`:
+
 ```
-
-## Measures
-
-Only measured laboratory values are scored, as in `reports/`. With a Portuguese (Brazil) locale, replace the
-argument separator `,` with `;`.
-
-```dax
-MAE =
-AVERAGEX (
-    FILTER ( fact_prediction, fact_prediction[status] = "measured" ),
-    ABS ( fact_prediction[predicted_pct] - fact_prediction[actual_pct] )
-)
-
-RMSE =
-SQRT (
-    AVERAGEX (
-        FILTER ( fact_prediction, fact_prediction[status] = "measured" ),
-        ( fact_prediction[predicted_pct] - fact_prediction[actual_pct] ) ^ 2
-    )
-)
-
-Persistence MAE =
-VAR Delay = SELECTEDVALUE ( dim_model[lab_delay_h], 1 )
-RETURN
-    CALCULATE (
-        [MAE],
-        REMOVEFILTERS ( dim_model ),
-        dim_model[algorithm] = "persistence",
-        dim_model[lab_delay_h] = Delay
-    )
-
-MAE reduction % = DIVIDE ( [Persistence MAE] - [MAE], [Persistence MAE] )
-
-Measured lab hours % =
-DIVIDE (
-    CALCULATE ( COUNTROWS ( fact_lab_hourly ), fact_lab_hourly[status] = "measured" ),
-    COUNTROWS ( fact_lab_hourly )
-)
-
-Average prediction = AVERAGE ( fact_prediction[predicted_pct] )
-
-Average measured silica =
-CALCULATE (
-    AVERAGE ( fact_lab_hourly[value_pct] ),
-    dim_assay[assay] = "silica_conc",
-    fact_lab_hourly[status] = "measured"
-)
+powershell -File powerbi\check_measures.ps1
 ```
-
-## Suggested page
-
-1. Slicers in one row: `dim_model[lab_delay_h]` (single select, 1), `dim_model[Model]`, `dim_time[month_start]`.
-2. Cards: `MAE`, `Persistence MAE`, `MAE reduction %`, `RMSE`.
-3. Line chart: `dim_time[hour_start]` on the axis, `Average measured silica` and `Average prediction`.
-4. Bar chart: `MAE` by `Model`, with `Persistence MAE` as a constant line.
-5. Matrix: `Model` by `month_start`, with `MAE reduction %`.
-6. Stacked column: laboratory hours by `status` and `month_start`, filtered to `silica_conc`.
-
-Check the measures against `reports/metrics_overall.csv` (delay 1 h, no month filter) before using the page.

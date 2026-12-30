@@ -125,4 +125,9 @@ python -m pytest
 python -m flotation.report --check   # every number above matches reports/
 ```
 
-Power BI tables and DAX measures: [powerbi/README.md](powerbi/README.md).
+## Power BI report
+
+[`powerbi/flotation.pbip`](powerbi/README.md) holds the semantic model, the DAX measures and two pages, all as text files.
+`powerbi/check_measures.ps1` compares the DAX results with `reports/`.
+
+![Model performance page](powerbi/page_performance.png)

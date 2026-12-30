@@ -1,0 +1,34 @@
+table dim_assay
+	lineageTag: b3fcd99f-43e1-55ed-8def-2706f9db1f87
+
+	column assay_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 65b8f826-871b-5043-9134-96618ad9c086
+		summarizeBy: none
+		sourceColumn: assay_key
+
+	column assay
+		dataType: string
+		lineageTag: aaa5ab07-87c5-56e6-97bc-90e0b7f32ec9
+		summarizeBy: none
+		sourceColumn: assay
+
+	column stream
+		dataType: string
+		lineageTag: 538b3f34-5b42-5cef-9030-c461a716ddc6
+		summarizeBy: none
+		sourceColumn: stream
+
+	partition dim_assay = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "dim_assay.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

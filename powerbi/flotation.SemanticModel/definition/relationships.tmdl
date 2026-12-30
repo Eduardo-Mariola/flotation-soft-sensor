@@ -1,0 +1,24 @@
+relationship 3b29019d-784c-586d-bcbb-379fdf676d59
+	fromColumn: fact_prediction.time_key
+	toColumn: dim_time.time_key
+
+relationship 42821214-f0b1-5682-a70d-dc27c002c297
+	fromColumn: fact_lab_hourly.time_key
+	toColumn: dim_time.time_key
+
+relationship 93815d26-0cb9-5526-a687-00d7d3d6a1f1
+	fromColumn: fact_process_hourly.time_key
+	toColumn: dim_time.time_key
+
+relationship 316d0a8c-62ad-5063-a0f6-f0adb691179c
+	fromColumn: fact_prediction.model_key
+	toColumn: dim_model.model_key
+
+relationship f2f4f5c0-efe5-541b-9318-874d03407f86
+	fromColumn: fact_lab_hourly.assay_key
+	toColumn: dim_assay.assay_key
+
+relationship 0a0d1b35-ddad-5bae-88eb-f51b6e77bf3e
+	fromColumn: fact_process_hourly.tag_key
+	toColumn: dim_tag.tag_key
+

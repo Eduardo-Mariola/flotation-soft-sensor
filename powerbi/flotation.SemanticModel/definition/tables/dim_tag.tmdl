@@ -1,0 +1,41 @@
+table dim_tag
+	lineageTag: b3aa76fd-06fb-5a65-9714-f4422d3409bf
+
+	column tag_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 7440afd8-432e-55bb-a582-778e540d6db8
+		summarizeBy: none
+		sourceColumn: tag_key
+
+	column tag
+		dataType: string
+		lineageTag: 9b352cbd-f5c6-5b4d-8b12-0bb8d93a5e98
+		summarizeBy: none
+		sourceColumn: tag
+
+	column tag_group
+		dataType: string
+		lineageTag: 4def69b1-d040-5598-beda-4538b89b4302
+		summarizeBy: none
+		sourceColumn: tag_group
+
+	column flotation_column
+		dataType: int64
+		formatString: 0
+		lineageTag: a1a3c95b-06a7-58ab-ba66-261a7f01c746
+		summarizeBy: none
+		sourceColumn: flotation_column
+
+	partition dim_tag = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "dim_tag.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

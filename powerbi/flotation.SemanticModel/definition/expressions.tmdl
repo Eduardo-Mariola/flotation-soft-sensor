@@ -1,0 +1,5 @@
+expression TablesFolder = "D:\Projetos\flotation-soft-sensor\powerbi\tables\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f97f27ba-f0ca-5fe4-ab4b-5519f4503f09
+
+	annotation PBI_ResultType = Text
+

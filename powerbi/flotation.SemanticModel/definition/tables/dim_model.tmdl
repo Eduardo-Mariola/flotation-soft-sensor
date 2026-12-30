@@ -1,0 +1,57 @@
+table dim_model
+	lineageTag: 48c16b37-df11-519d-a41c-99e00705bbe1
+
+	column model_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e82a582b-b5aa-54bb-8f15-0dea4bb60ffa
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column algorithm
+		dataType: string
+		lineageTag: 1db948a0-adef-5a5c-9381-73121e13fa46
+		summarizeBy: none
+		sourceColumn: algorithm
+
+	column feature_set
+		dataType: string
+		lineageTag: dfb5bbc9-48ee-5d9e-90a8-fc8f9bd7c8a4
+		summarizeBy: none
+		sourceColumn: feature_set
+
+	column lab_delay_h
+		dataType: int64
+		formatString: 0
+		lineageTag: 68275f52-346d-5aab-b9c7-405e932baa04
+		summarizeBy: none
+		sourceColumn: lab_delay_h
+
+	column Model =
+			SWITCH (
+			    dim_model[feature_set],
+			    "none", IF ( dim_model[algorithm] = "mean", "Training mean", "Persistence" ),
+			    UPPER ( LEFT ( dim_model[algorithm], 1 ) ) & MID ( dim_model[algorithm], 2, 20 ) & ", "
+			        & SWITCH (
+			            dim_model[feature_set],
+			            "process", "process data only",
+			            "history", "lab history only",
+			            "full", "process + lab history",
+			            "full+iron", "with same-hour iron (leak)"
+			        )
+			)
+		lineageTag: 20c7116d-1c77-5688-b709-ce71ebfa3d44
+		summarizeBy: none
+
+	partition dim_model = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "dim_model.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

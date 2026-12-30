@@ -1,0 +1,70 @@
+table dim_time
+	lineageTag: dd9773d6-0ff3-54c2-bbed-3fa727450a17
+
+	column time_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e6bbc049-2cce-54dc-9cf7-423a34ddc9ba
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 9c302cb9-d16f-5dbe-8d4e-15056d4d10a6
+		summarizeBy: none
+		sourceColumn: hour_start
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b0421a42-2e21-55f3-894b-dd3ea553634e
+		summarizeBy: none
+		sourceColumn: date
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e206181e-9164-51ad-a89f-7906fc97f4c3
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: d335ed11-dde9-5703-8a46-a8453ced4b23
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: e8366ee0-2f5a-558a-b72a-502edef07003
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 60fa67ac-03a8-5664-ab9e-518dc240a98a
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column has_data
+		dataType: boolean
+		lineageTag: bdc0c509-5f8f-5e5d-a10f-e146d2f7dda7
+		summarizeBy: none
+		sourceColumn: has_data
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "dim_time.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

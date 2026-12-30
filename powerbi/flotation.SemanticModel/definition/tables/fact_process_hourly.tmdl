@@ -1,0 +1,60 @@
+table fact_process_hourly
+	lineageTag: c2c0cc1c-ad8c-50fd-9926-942d66c5e099
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93815d26-0cb9-5526-a687-00d7d3d6a1f1
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column tag_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a0d1b35-ddad-5bae-88eb-f51b6e77bf3e
+		summarizeBy: none
+		sourceColumn: tag_key
+
+	column mean_value
+		dataType: double
+		lineageTag: fd1e1694-b52a-5476-b003-1db90132ea0e
+		summarizeBy: none
+		sourceColumn: mean_value
+
+	column std_value
+		dataType: double
+		lineageTag: d85f4c79-24bd-5b7a-89c4-a84c6885530a
+		summarizeBy: none
+		sourceColumn: std_value
+
+	column min_value
+		dataType: double
+		lineageTag: 12360e16-4756-5138-b516-d44e615f884a
+		summarizeBy: none
+		sourceColumn: min_value
+
+	column max_value
+		dataType: double
+		lineageTag: e7c4de04-f50c-5b33-b477-cd8608cc17ac
+		summarizeBy: none
+		sourceColumn: max_value
+
+	column n_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: ca00b6de-492e-500b-ad31-47cab3bff071
+		summarizeBy: none
+		sourceColumn: n_samples
+
+	partition fact_process_hourly = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "fact_process_hourly.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

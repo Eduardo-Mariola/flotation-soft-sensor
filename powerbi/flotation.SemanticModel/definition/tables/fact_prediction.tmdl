@@ -1,0 +1,111 @@
+table fact_prediction
+	lineageTag: 3c544c37-05e9-522e-a3b4-05ab8e1ba9e7
+
+	measure 'MAE' =
+			AVERAGEX (
+			    FILTER ( fact_prediction, fact_prediction[status] = "measured" ),
+			    ABS ( fact_prediction[predicted_pct] - fact_prediction[actual_pct] )
+			)
+		formatString: 0.000
+		lineageTag: d20ead08-fff5-52ec-9493-55cf0070f82c
+
+	measure 'RMSE' =
+			SQRT (
+			    AVERAGEX (
+			        FILTER ( fact_prediction, fact_prediction[status] = "measured" ),
+			        ( fact_prediction[predicted_pct] - fact_prediction[actual_pct] ) ^ 2
+			    )
+			)
+		formatString: 0.000
+		lineageTag: 020ee731-6b5c-542f-abc0-2e2c623514e2
+
+	measure 'R2' =
+			VAR Scored = FILTER ( fact_prediction, fact_prediction[status] = "measured" )
+			VAR MeanActual = AVERAGEX ( Scored, fact_prediction[actual_pct] )
+			VAR ErrorSum = SUMX ( Scored, ( fact_prediction[predicted_pct] - fact_prediction[actual_pct] ) ^ 2 )
+			VAR TotalSum = SUMX ( Scored, ( fact_prediction[actual_pct] - MeanActual ) ^ 2 )
+			RETURN
+			    IF ( TotalSum > 0, 1 - ErrorSum / TotalSum )
+		formatString: 0.000
+		lineageTag: ebd2daa4-80ad-51ce-9fcd-469ec2a22bfc
+
+	measure 'Persistence MAE' =
+			VAR Delay = SELECTEDVALUE ( dim_model[lab_delay_h], 1 )
+			RETURN
+			    CALCULATE (
+			        [MAE],
+			        REMOVEFILTERS ( dim_model ),
+			        dim_model[algorithm] = "persistence",
+			        dim_model[lab_delay_h] = Delay
+			    )
+		formatString: 0.000
+		lineageTag: e4b973de-0bd5-5331-b075-9b935bcd9a53
+
+	measure 'MAE reduction %' = DIVIDE ( [Persistence MAE] - [MAE], [Persistence MAE] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 33ec00ee-c431-5800-9a4d-664dd02f49f9
+
+	measure 'Predicted silica' = AVERAGE ( fact_prediction[predicted_pct] )
+		formatString: 0.00
+		lineageTag: 0a1d16ea-6fc9-5bb6-aabf-4cd99c5e14f1
+
+	measure 'Measured silica' = CALCULATE ( AVERAGE ( fact_prediction[actual_pct] ), fact_prediction[status] = "measured" )
+		formatString: 0.00
+		lineageTag: 4b4acd56-1085-5b80-87e9-89b38fa054c0
+
+	measure 'Lab hours' = COUNTROWS ( fact_lab_hourly )
+		formatString: #,0
+		lineageTag: 16c3d659-5bb7-5dd1-bece-37d5c1e4b8b9
+
+	measure 'Measured lab hours %' = DIVIDE ( CALCULATE ( [Lab hours], fact_lab_hourly[status] = "measured" ), [Lab hours] )
+		formatString: 0.0%
+		lineageTag: 6d875247-00bf-54ce-a154-b65364b5fa7f
+
+	measure 'Mean tag value' = AVERAGE ( fact_process_hourly[mean_value] )
+		formatString: #,0.0
+		lineageTag: 03bd34d3-0ee5-539c-8790-94d43121c10c
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b29019d-784c-586d-bcbb-379fdf676d59
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column model_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 316d0a8c-62ad-5063-a0f6-f0adb691179c
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column predicted_pct
+		dataType: double
+		lineageTag: c46171c4-6de9-5771-871e-910e53e40678
+		summarizeBy: none
+		sourceColumn: predicted_pct
+
+	column actual_pct
+		dataType: double
+		lineageTag: 56af512e-2447-590f-986a-193315b59303
+		summarizeBy: none
+		sourceColumn: actual_pct
+
+	column status
+		dataType: string
+		lineageTag: d986be53-9909-512c-b908-b7592540e16f
+		summarizeBy: none
+		sourceColumn: status
+
+	partition fact_prediction = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(TablesFolder & "fact_prediction.parquet"))
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+
